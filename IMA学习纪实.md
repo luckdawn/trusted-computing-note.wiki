@@ -48,7 +48,7 @@ ima_tcb（已弃用）
 如果指定，则启用满足可信计算库需求的 TCB 策略。这意味着 IMA 将测量所有 exec 的程序、exec 的文件 mmap 以及所有 uid=0 为读取而打开的文件。
 
 ### IMA 测量列表
-IMA-measurements 维护了一个运行时测量列表，可以如下显示。
+IMA-measurements 维护了一个运行时测量列表
 
 将 securityfs 挂载为 /sys/kernel/security
 
@@ -56,3 +56,7 @@ $ su -c 'mkdir /sys/kernel/security'
 $ su -c 'mount -t securityfs securityfs /sys/kernel/security'
 
 修改 /etc/fstab 以在启动时挂载 securityfs。
+
+IMA 测量列表可以通过 IMA securityfs 文件读取，通常安装在：
+/sys/kernel/security/ima/ascii_runtime_measurements，以及测量列表
+条目看起来像：
