@@ -12,11 +12,47 @@ IMA-audit 是内核完整性子系统的另一个组件，在系统审计日志�
 
 内核完整性子系统的 IMA 测量、IMA 评估和 IMA 审计方面相互补充，但可以相互独立地配置和使用。
 
-## IMA（IMA-测量）
+## IMA（IMA-measurement）
 IMA-measurement 是一个开源的可信计算组件。 IMA 维护一个运行时测量列表，如果锚定在硬件可信平台模块 (TPM) 中，则该列表上的聚合完整性值。 在 TPM 中锚定聚合完整性值的好处是，任何软件攻击都无法破坏测量列表，而不会被检测到。 因此，在受信任的引导系统上，IMA 测量可用于证明系统的运行时完整性。
 
-### 启用 IMA 测量
+### 启用 IMA-measurement
 
 IMA 首先包含在 2.6.30 内核中。 对于在其内核中默认启用 IMA 的发行版，收集 IMA 测量值只需要在引导命令行上使用内置的“ima_policy=”重新启动内核。 （Fedora/RHEL 可能还需要引导命令行参数“ima=on”。）
 
 要确定您的发行版是否默认启用 IMA，请挂载 securityfs (mount -t securityfs security /sys/kernel/security)，如果尚未挂载，然后检查“<securityfs>/integrity/ima”是否存在。 如果存在，则 IMA 确实已启用。 在未启用 IMA 的系统上，重新编译内核并启用配置选项“CONFIG_IMA”。</securityfs>
+
+### 控制 IMA-measurement
+IMA 由几个内核命令行参数控制：
+
+ima_audit= 信息审计日志
+格式：{“0”| “1”}
+0 ——正常的完整性审计消息。 （默认）
+1 ——启用附加的信息完整性审计消息。
+
+（例如。虽然文件测量只被添加到测量列表一次并被缓存，如果 inode 被刷新，随后对 inode 的访问将导致重新测量文件并尝试再次将测量添加到测量列表中。启用 ima_audit将记录此类尝试。）
+
+ima_policy= 内置策略
+格式：{"tcb" | "appraise_tcb" | “secure-boot”}
+新的 Linux-4.13 默认值：无策略
+
+ima_template= 使用的模板
+格式：{ "ima" | "ima-ng" | “ima-sig”}
+Linux 3.13 默认值：“ima-ng”
+
+ima_hash= 使用的哈希
+格式：{ "sha1" | "md5" | "sha256" | "sha512" | "wp512" | ... }
+'ima' 模板默认值：“sha1”
+Linux 3.13 默认值：“sha256”
+
+ima_tcb（已弃用）
+如果指定，则启用满足可信计算库需求的 TCB 策略。这意味着 IMA 将测量所有 exec 的程序、exec 的文件 mmap 以及所有 uid=0 为读取而打开的文件。
+
+### IMA 测量列表
+IMA-measurements 维护了一个运行时测量列表，可以如下显示。
+
+将 securityfs 挂载为 /sys/kernel/security
+
+$ su -c 'mkdir /sys/kernel/security'
+$ su -c 'mount -t securityfs securityfs /sys/kernel/security'
+
+修改 /etc/fstab 以在启动时挂载 securityfs。
