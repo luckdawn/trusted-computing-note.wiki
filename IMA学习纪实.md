@@ -12,6 +12,17 @@ IMA-audit 是内核完整性子系统的另一个组件，在系统审计日志�
 
 内核完整性子系统的 IMA 测量、IMA 评估和 IMA 审计方面相互补充，但可以相互独立地配置和使用。
 
+### 简单的IMA policy示例
+
+measure func=KEXEC_KERNEL_CHECK
+appraise func=KEXEC_KERNEL_CHECK 
+appraise_type=imasig
+audit func=KEXEC_KERNEL_CHECK
+● 计算一次文件哈希
+● 将哈希添加到测量列表
+● 验证内核映像签名*
+● 添加审计记录
+
 ## IMA（IMA-measurement）
 IMA-measurement 是一个开源的可信计算组件。 IMA 维护一个运行时测量列表，如果锚定在硬件可信平台模块 (TPM) 中，则该列表上的聚合完整性值。 在 TPM 中锚定聚合完整性值的好处是，任何软件攻击都无法破坏测量列表，而不会被检测到。 因此，在受信任的引导系统上，IMA 测量可用于证明系统的运行时完整性。
 
