@@ -31,9 +31,13 @@ audit func=KEXEC_KERNEL_CHECK
 ● 添加审计记录
 
 修改/替换Policy方法：
+
 修改policy 重定向到文件policy（文件路径：/sys/kernel/security/ima 下）
+
 （法1）echo ... >policy（适用于一条policy）
+
 （法2）cat >policy
+
      policy： action [options]（适用于多条policy，编辑完成后CTRL+D退出）
 
 
