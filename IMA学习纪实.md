@@ -34,11 +34,15 @@ audit func=KEXEC_KERNEL_CHECK
 
 修改policy 重定向到文件policy（文件路径：/sys/kernel/security/ima 下）
 
-（法1）echo ... >policy（适用于一条policy）
+（法1）
 
-（法2）cat >policy
+     `echo ... >policy`（适用于一条policy）
 
-     policy： action [options]（适用于多条policy，编辑完成后CTRL+D退出）
+（法2）
+
+    `cat >policy`
+
+    `policy： action [options]（适用于多条policy，编辑完成后CTRL+D退出）` 
 
 
 ## IMA（IMA-measurement）
