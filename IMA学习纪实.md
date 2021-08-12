@@ -36,13 +36,13 @@ audit func=KEXEC_KERNEL_CHECK
 
 （法1）
 
-     `echo ... >policy`（适用于一条policy）
+     echo ... >policy（适用于一条policy）
 
 （法2）
 
-    `cat >policy`
+    cat >policy
 
-    `policy： action [options]（适用于多条policy，编辑完成后CTRL+D退出）` 
+    policy： action [options]（适用于多条policy，编辑完成后CTRL+D退出）
 
 
 ## IMA（IMA-measurement）
